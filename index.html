@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Focus Study Calendar</title>
+  <meta name="description" content="Focus Study Calendar support, privacy policy, and product information.">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --text: #16181d;
+      --muted: #646b7a;
+      --line: #e1e5ee;
+      --accent: #2563eb;
+      --accent-2: #16a34a;
+      --surface: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .shell {
+      width: min(1040px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #2563eb, #16a34a);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+    }
+
+    .links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 15px;
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 22px);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--text);
+      color: #fff;
+      font-weight: 750;
+    }
+
+    .button.secondary {
+      background: #e8eefc;
+      color: var(--accent);
+    }
+
+    .mock {
+      min-height: 520px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22), transparent 32%),
+        radial-gradient(circle at 80% 10%, rgba(22, 163, 74, 0.20), transparent 34%),
+        linear-gradient(145deg, #ffffff, #eaf0ff);
+      border: 1px solid rgba(37, 99, 235, 0.12);
+      box-shadow: 0 30px 80px rgba(22, 24, 29, 0.12);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 16px 42px rgba(22, 24, 29, 0.10);
+    }
+
+    .timer {
+      font-size: clamp(42px, 6vw, 64px);
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #f0f4ff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 40px 0 48px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      margin-top: 34px;
+    }
+
+    @media (max-width: 780px) {
+      nav,
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      .mock {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell">
+      <div class="brand">
+        <div class="icon" aria-hidden="true">FSC</div>
+        <span>Focus Study Calendar</span>
+      </div>
+      <div class="links" aria-label="Site navigation">
+        <a href="/focus-study-calendar/support/">Support</a>
+        <a href="/focus-study-calendar/privacy/">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="shell hero">
+      <div>
+        <h1>Focus Study Calendar</h1>
+        <p class="lead">
+          A focused study timer, calendar, tag organizer, and progress tracker for students,
+          exam preparation, self-study routines, and deep work.
+        </p>
+        <div class="actions">
+          <a class="button" href="/focus-study-calendar/support/">Get Support</a>
+          <a class="button secondary" href="/focus-study-calendar/privacy/">Read Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="mock" aria-label="Focus Study Calendar preview">
+        <div class="phone-card">
+          <h3>Today's Focus</h3>
+          <div class="timer">04:30</div>
+          <p>Math, English, Science</p>
+          <div class="tag-row">
+            <span class="tag">Timer</span>
+            <span class="tag">Calendar</span>
+            <span class="tag">Stats</span>
+            <span class="tag">Widgets</span>
+          </div>
+        </div>
+        <div class="phone-card">
+          <h3>Daily review</h3>
+          <p>Track what you studied, organize sessions by subject, and review progress by day, week, and month.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="shell">
+      <h2>Built for steady study habits</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Record focus sessions</h3>
+          <p>Start a timer, choose a subject tag, pause when needed, and save each session as a clear study record.</p>
+        </article>
+        <article class="card">
+          <h3>Review your calendar</h3>
+          <p>See study activity by date, add daily notes and todos, and keep your routine visible.</p>
+        </article>
+        <article class="card">
+          <h3>Understand your progress</h3>
+          <p>Use summaries, subject tags, colors, and widgets to understand where your focused time goes.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <div>Copyright 2026 Chaewon Lee. All rights reserved.</div>
+      <div>Contact: <a href="mailto:dlcodnjs_0911@yonsei.ac.kr">dlcodnjs_0911@yonsei.ac.kr</a></div>
+    </div>
+  </footer>
+</body>
+</html>
